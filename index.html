@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 13th Monthsary Yumi 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffc1cc, #ff9ec4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(255, 105, 180, 0.6);
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #fff;
+      font-weight: 400;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.4);
+    }
+
+    button {
+      background-color: #ff73b3;
+      color: white;
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff509e;
+      transform: scale(1.1);
+    }
+
+    .message {
+      margin-top: 25px;
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      color: pink;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy 13th Monthsary, baby 💖</h1>
+  <h2>To my lovely Yumi 💞</h2>
+
+  <button id="loveButton">Click me 💕</button>
+  <p class="message" id="loveMessage">I love you always bebe 💗</p>
+
+  <!-- Click Sound -->
+  <audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b558a6ef1.mp3?filename=click-124467.mp3"></audio>
+
+  <script>
+    const btn = document.getElementById("loveButton");
+    const msg = document.getElementById("loveMessage");
+    const sound = document.getElementById("clickSound");
+
+    btn.addEventListener("click", () => {
+      sound.play();
+      msg.style.opacity = 1;
+      createHearts();
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }
+    }
+
+    // Random floating hearts automatically
+    setInterval(createHearts, 2000);
+  </script>
+</body>
+</html>
